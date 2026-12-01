@@ -1,26 +1,325 @@
+
 @import "tailwindcss";
 
+/* ==========================================
+   KEO KARTZ — GLOBAL DESIGN SYSTEM
+========================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* BRAND COLORS */
+  --kk-primary: #0B2545;
+  --kk-accent: #FF7A00;
+  --kk-secondary: #2563EB;
+
+  /* NEUTRAL COLORS */
+  --kk-background: #FFFFFF;
+  --kk-surface: #F3F4F6;
+  --kk-foreground: #1F2937;
+  --kk-muted: #475569;
+  --kk-border: #E5E7EB;
+
+  /* TYPOGRAPHY */
+  --kk-font-logo: var(--font-sora);
+  --kk-font-heading: var(--font-montserrat);
+  --kk-font-body: var(--font-inter);
+
+  /* LAYOUT */
+  --kk-container-width: 1280px;
+  --kk-page-padding: 24px;
+
+  /* BORDER RADIUS */
+  --kk-radius-sm: 6px;
+  --kk-radius-md: 10px;
+  --kk-radius-lg: 16px;
+  --kk-radius-xl: 24px;
 }
+
+/* ==========================================
+   TAILWIND CSS THEME CONFIGURATION
+========================================== */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Brand colors */
+  --color-brand-primary: var(--kk-primary);
+  --color-brand-accent: var(--kk-accent);
+  --color-brand-secondary: var(--kk-secondary);
+
+  /* Neutral colors */
+  --color-brand-background: var(--kk-background);
+  --color-brand-surface: var(--kk-surface);
+  --color-brand-foreground: var(--kk-foreground);
+  --color-brand-muted: var(--kk-muted);
+  --color-brand-border: var(--kk-border);
+
+  /* Fonts */
+  --font-logo: var(--kk-font-logo);
+  --font-heading: var(--kk-font-heading);
+  --font-body: var(--kk-font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ==========================================
+   GLOBAL RESET
+========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+
+  background-color: var(--kk-background);
+  color: var(--kk-foreground);
+
+  font-family: var(--kk-font-body), sans-serif;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  text-rendering: optimizeLegibility;
+}
+
+/* ==========================================
+   MEDIA DEFAULTS
+========================================== */
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/* ==========================================
+   TEXT SELECTION
+========================================== */
+
+::selection {
+  background-color: var(--kk-accent);
+  color: #FFFFFF;
+}
+
+/* ==========================================
+   REUSABLE CONTAINER
+========================================== */
+
+.container-custom {
+  width: 100%;
+  max-width: var(--kk-container-width);
+
+  margin-left: auto;
+  margin-right: auto;
+
+  padding-left: var(--kk-page-padding);
+  padding-right: var(--kk-page-padding);
+}
+
+/* ==========================================
+   RESPONSIVE SPACING
+========================================== */
+
+@media (max-width: 768px) {
+  :root {
+    --kk-page-padding: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --kk-page-padding: 16px;
+  }
+}
+
+/* ==========================================
+   ACCESSIBILITY
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================
+   HERO SECTION
+========================================== */
+
+.hero-grid {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    );
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    black 20%,
+    transparent 90%
+  );
+  mask-image: linear-gradient(
+    to right,
+    black 20%,
+    transparent 90%
+  );
+}
+
+@keyframes heroCopyArrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPhotoArrive {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-hero-copy {
+  animation: heroCopyArrive 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-photo {
+  animation: heroPhotoArrive 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+
+/* =========================================
+   KEO KARTZ - VISIBLE SLOW MIRROR SHINE
+========================================= */
+
+.stat-number {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+
+/* THE REFLECTION IS AN OVERLAY, NOT ANOTHER NUMBER */
+.stat-number::after {
+  content: attr(data-value);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  pointer-events: none;
+  white-space: nowrap;
+
+  color: transparent;
+
+  background-image: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.12) 40%,
+    rgba(255, 255, 255, 0.65) 46%,
+    #ffffff 50%,
+    rgba(255, 235, 195, 0.95) 54%,
+    rgba(255, 255, 255, 0.45) 59%,
+    transparent 70%
+  );
+
+  background-size: 220% 100%;
+  background-position: 130% 0;
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  opacity: 0;
+}
+
+/* SLOW RIGHT-TO-LEFT REFLECTION */
+.stat-number-shine::after {
+  animation: keoMirrorSweep 8s linear 1.8s infinite;
+}
+
+@keyframes keoMirrorSweep {
+  /* Reflection starts outside the right edge */
+  0% {
+    background-position: 130% 0;
+    opacity: 0;
+  }
+
+  /* Highlight becomes visible */
+  5% {
+    opacity: 1;
+  }
+
+  /* Slowly crosses the number */
+  42% {
+    background-position: -130% 0;
+    opacity: 1;
+  }
+
+  /* Disappears beyond the left edge */
+  48% {
+    background-position: -130% 0;
+    opacity: 0;
+  }
+
+  /* Pause before the next reflection */
+  100% {
+    background-position: -130% 0;
+    opacity: 0;
+  }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .stat-number-shine::after {
+    animation: none !important;
+  }
+
+  .stats-item {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
 }
